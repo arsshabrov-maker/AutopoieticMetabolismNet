@@ -1,5 +1,5 @@
 # AutopoieticMetabolismNet: 6-Agent Hierarchical Structural Metabolism for Neural Networks
-
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24623831.svg)](https://doi.org/10.5281/zenodo.24623831)
 **AutopoieticMetabolismNet** is a PyTorch research framework introducing **biological structural metabolism** into neural architectures. Instead of relying on static topologies or hand-crafted magnitude pruning heuristics, a base network is dynamically sculpted across **three sequential developmental phases (Macro → Meso → Micro)** by **six specialized controller micro-networks** trained via **Counterfactual Twin Training**.
 
 ---
@@ -55,3 +55,20 @@ Executed on GPU (`2.5s` total runtime) starting from a baseline 16-unit MLP anch
 
 ## 📄 Preprint & Documentation
 * Full architectural specification and enterprise roadmap: see [`CONCEPT.md`](./CONCEPT.md).
+---
+
+## 📜 Citation
+
+If you use **AutopoieticMetabolismNet** in your research, please cite this preprint:
+
+```bibtex
+@software{autopoieticmetabolismnet_2026,
+  author       = {Shabrov, Arsenii},
+  title        = {AutopoieticMetabolismNet v1.0.0: Initial Release & Preprint},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.24623831},
+  url          = {https://doi.org}
+}
+```
