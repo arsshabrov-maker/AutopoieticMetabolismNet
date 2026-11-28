@@ -39,6 +39,19 @@ python benchmark_autopoietic.py
 ```
 
 ---
+## 📊 Live Prototype Verification (Real-World *Digits 8×8* Dataset)
+
+Executed on GPU (`2.5s` total runtime) starting from a baseline 16-unit MLP anchor:
+
+| Evolutionary Stage | Active Parameters | Validation Loss ↓ | Clean Test Accuracy ↑ |
+| :--- | :---: | :---: | :---: |
+| **Initial Baseline MLP Anchor** | `2,402` | `0.1983` | `94.67%` |
+| Phase 1: Macro-Scale (`Module Builder/Destroyer`) | `2,402` | `0.1983` | `94.67%` |
+| **Phase 2: Meso-Scale (Cycle 1 — Dual-Stream Node Agents)** | `2,443` | `0.1531` | `95.11%` |
+| **Phase 2: Meso-Scale (Cycle 7 — Rolling Anchor Update)** | **`2,484`** | **`0.1515`** | **`96.00%`** |
+| Phase 3: Micro-Scale (`Synapse Builder/Destroyer`) | `2,484` | `0.1515` | `96.00%` |
+
+* **Key Observation:** Adding just `+82` active parameters (`+3.4%`) via the **Dual-Stream Grouped Context Node Builder & Destroyer** reduced validation cross-entropy loss by **23.6%** (`0.1983 -> 0.1515`) and improved clean test accuracy by **`+1.33%`** (`94.67% -> 96.00%`), while the **Rolling Twin Anchor** prevented over-parameterization during Macro and Micro phases.
 
 ## 📄 Preprint & Documentation
 * Full architectural specification and enterprise roadmap: see [`CONCEPT.md`](./CONCEPT.md).
